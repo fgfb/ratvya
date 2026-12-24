@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" fill="none">
+  <!-- Temple Beads: transparent background, definitive worn curve -->
+  <path d="M36 18 Q200 340 364 18" stroke="#c9971c" stroke-width="5" stroke-dasharray="0.1 14" stroke-linecap="round" fill="none"/>
+  <ellipse cx="200" cy="292" rx="34" ry="44" fill="#c9971c" stroke="#8a6508" stroke-width="3"/>
+  <ellipse cx="200" cy="292" rx="18" ry="26" fill="#14532d"/>
+</svg>

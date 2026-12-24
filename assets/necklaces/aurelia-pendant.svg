@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <!-- Aurelia Pendant: transparent background, definitive worn curve -->
+  <path d="M40 20 Q200 300 360 20" stroke="#d4af37" stroke-width="3" fill="none"/>
+  <path d="M40 20 Q200 300 360 20" stroke="#9a7b24" stroke-width="1" stroke-dasharray="4 5" fill="none"/>
+  <path d="M200 238 C182 262 178 282 200 300 C222 282 218 262 200 238 Z" fill="#d4af37" stroke="#9a7b24" stroke-width="2"/>
+  <path d="M200 252 C190 266 188 278 200 290 C212 278 210 266 200 252 Z" fill="#7a1f2b"/>
+</svg>

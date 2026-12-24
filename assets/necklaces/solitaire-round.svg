@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <!-- Solitaire Round: transparent background, definitive worn curve -->
+  <path d="M50 16 Q200 250 350 16" stroke="#e8e8ec" stroke-width="2.5" fill="none"/>
+  <circle cx="200" cy="218" r="26" fill="#dfe9f5" stroke="#a8a8b3" stroke-width="3"/>
+  <path d="M182 204 L200 192 L218 204 L200 240 Z" fill="#ffffff" opacity="0.65"/>
+</svg>

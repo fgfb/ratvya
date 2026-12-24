@@ -91,3 +91,9 @@ import TryOnScreen from './src/screens/TryOnScreen';
    development build (not Expo Go).
 4. Earrings adapter, then nose pin, finger ring, golden belt.
 5. Embed in the e-store; secure domains when ready.
+
+## CI and GitHub Pages
+
+- Every push to `main` (and every pull request) runs the **CI** workflow: `npm ci`, typecheck, and a web export build check.
+- Every push to `main` also runs **Deploy to GitHub Pages**, publishing the web build to https://fgfb.github.io/ratvya/
+- The Expo `experiments.baseUrl` is set to `/ratvya` so assets resolve under the GitHub Pages project path. Remove/adjust it when serving from a custom domain root.

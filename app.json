@@ -1,1 +1,36 @@
-{"expo":{"android":{"package":"com.ratvya.app","permissions":["CAMERA"]},"ios":{"bundleIdentifier":"com.ratvya.app","infoPlist":{"NSCameraUsageDescription":"RATVYA uses the camera so you can try on jewellery live."},"supportsTablet":true},"name":"RATVYA","orientation":"portrait","scheme":"ratvya","slug":"ratvya","splash":{"backgroundColor":"#120e0a"},"userInterfaceStyle":"dark","version":"0.1.0","web":{"backgroundColor":"#120e0a","bundler":"metro","name":"RATVYA — Jewellery, Reimagined","output":"single","themeColor":"#120e0a"}}}
+{
+  "expo": {
+    "android": {
+      "package": "com.ratvya.app",
+      "permissions": [
+        "CAMERA"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.ratvya.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "RATVYA uses the camera so you can try on jewellery live."
+      },
+      "supportsTablet": true
+    },
+    "name": "RATVYA",
+    "orientation": "portrait",
+    "scheme": "ratvya",
+    "slug": "ratvya",
+    "splash": {
+      "backgroundColor": "#120e0a"
+    },
+    "userInterfaceStyle": "dark",
+    "version": "0.1.0",
+    "web": {
+      "backgroundColor": "#120e0a",
+      "bundler": "metro",
+      "name": "RATVYA \u2014 Jewellery, Reimagined",
+      "output": "single",
+      "themeColor": "#120e0a"
+    },
+    "experiments": {
+      "baseUrl": "/ratvya"
+    }
+  }
+}

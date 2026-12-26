@@ -41,6 +41,17 @@ function quadraticPoint(
   };
 }
 
+
+/** Resolve a Metro-bundled image source to a URI string (web). */
+function imageUri(source: unknown): string | null {
+  if (!source) return null;
+  if (typeof source === 'string') return source;
+  const obj = source as { uri?: string; default?: unknown };
+  if (obj.uri) return obj.uri;
+  if (obj.default) return imageUri(obj.default);
+  return null;
+}
+
 function NecklaceOverlay({
   asset,
   placement,
@@ -57,6 +68,38 @@ function NecklaceOverlay({
   if (!placement?.visible) return null;
   const { leftNeck, rightNeck, pendantCentre } = placement.points;
   if (!leftNeck || !rightNeck || !pendantCentre) return null;
+
+  const uri = imageUri(asset.imageSource);
+  if (uri && asset.imageAspect && asset.imageWidthCm) {
+    // Placement only: uniform scale from real-world width, aspect and
+    // shape untouched. Centred on the neck, pendant tip at pendantCentre.
+    const imgW = asset.imageWidthCm * placement.pxPerCm;
+    const imgH = imgW / asset.imageAspect;
+    const tiltDeg = (placement.rotationRad * 180) / Math.PI;
+    return h(
+      'svg',
+      {
+        ref: svgRef,
+        viewBox: `0 0 ${width} ${height}`,
+        style: {
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          pointerEvents: 'none',
+        },
+      },
+      h('image', {
+        href: uri,
+        x: pendantCentre.x - imgW / 2,
+        y: pendantCentre.y - imgH,
+        width: imgW,
+        height: imgH,
+        preserveAspectRatio: 'xMidYMid meet',
+        transform: `rotate(${tiltDeg} ${pendantCentre.x} ${pendantCentre.y})`,
+      }),
+    );
+  }
 
   const control = {
     x: pendantCentre.x,
@@ -347,7 +390,7 @@ export default function TryOnScreen(props: TryOnModuleProps) {
     }
   }, [runLoop]);
 
-  const takeSnapshot = useCallback(() => {
+  const takeSnapshot = useCallback(async () => {
     const video = videoRef.current;
     const svg = svgRef.current;
     if (!video || !svg) return;
@@ -361,7 +404,26 @@ export default function TryOnScreen(props: TryOnModuleProps) {
     ctx.scale(-1, 1);
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
     ctx.restore();
-    const svgText = new XMLSerializer().serializeToString(svg);
+    // An SVG loaded as an <img> cannot fetch external files, so embed
+    // the necklace PNG as a data URI in a clone before serialising.
+    const clone = svg.cloneNode(true) as SVGSVGElement;
+    const imgEl = clone.querySelector('image');
+    const href = imgEl?.getAttribute('href');
+    if (imgEl && href && !href.startsWith('data:')) {
+      try {
+        const blob = await (await fetch(href)).blob();
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result as string);
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+        imgEl.setAttribute('href', dataUrl);
+      } catch {
+        // Snapshot still saves the camera frame if embedding fails.
+      }
+    }
+    const svgText = new XMLSerializer().serializeToString(clone);
     const img = new Image();
     img.onload = () => {
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);

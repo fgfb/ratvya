@@ -71,10 +71,22 @@ function NecklaceOverlay({
 
   const uri = imageUri(asset.imageSource);
   if (uri && asset.imageAspect && asset.imageWidthCm) {
-    // Placement only: uniform scale from real-world width, aspect and
-    // shape untouched. Centred on the neck, pendant tip at pendantCentre.
-    const imgW = asset.imageWidthCm * placement.pxPerCm;
+    // Placement only: uniform scale, aspect and shape untouched.
+    // Width derives from the tracked neck span (leftNeck→rightNeck,
+    // 12 cm in the adapter) scaled by the asset's worn width, so the
+    // image's open top ends sit at the sides of the neck. The top of
+    // the image anchors at the neck base and the front drape rests on
+    // the collarbones/chest, pendant tip landing near pendantCentre.
+    const neckSpanPx = Math.hypot(
+      rightNeck.x - leftNeck.x,
+      rightNeck.y - leftNeck.y,
+    );
+    const imgW = (asset.imageWidthCm / 12) * neckSpanPx;
     const imgH = imgW / asset.imageAspect;
+    const neckBase = {
+      x: (leftNeck.x + rightNeck.x) / 2,
+      y: (leftNeck.y + rightNeck.y) / 2,
+    };
     const tiltDeg = (placement.rotationRad * 180) / Math.PI;
     return h(
       'svg',
@@ -91,12 +103,12 @@ function NecklaceOverlay({
       },
       h('image', {
         href: uri,
-        x: pendantCentre.x - imgW / 2,
-        y: pendantCentre.y - imgH,
+        x: neckBase.x - imgW / 2,
+        y: neckBase.y,
         width: imgW,
         height: imgH,
         preserveAspectRatio: 'xMidYMid meet',
-        transform: `rotate(${tiltDeg} ${pendantCentre.x} ${pendantCentre.y})`,
+        transform: `rotate(${tiltDeg} ${neckBase.x} ${neckBase.y})`,
       }),
     );
   }

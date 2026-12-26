@@ -50,6 +50,12 @@ export interface OrnamentAsset {
   name: string;
   dimensions: OrnamentDimensions;
   assetUri?: string;
+  /** Bundled transparent PNG (Metro require/import), when available. */
+  imageSource?: unknown;
+  /** Trimmed image width / height; rendering preserves this aspect. */
+  imageAspect?: number;
+  /** Real-world width the image spans when worn, in centimetres. */
+  imageWidthCm?: number;
   style: NecklaceStyle;
 }
 

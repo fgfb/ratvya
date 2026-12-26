@@ -7,6 +7,10 @@ import {
   nosePinAdapter,
 } from './adapters/stubs';
 
+const aureliaPendantPng = require('../../assets/necklaces/aurelia-pendant.png');
+const diamondLeafPng = require('../../assets/necklaces/diamond-leaf.png');
+const royalPendantPng = require('../../assets/necklaces/royal-pendant.png');
+
 export const adapters: Record<OrnamentCategory, OrnamentAdapter> = {
   necklace: necklaceAdapter,
   earrings: earringsAdapter,
@@ -18,8 +22,8 @@ export const adapters: Record<OrnamentCategory, OrnamentAdapter> = {
 /**
  * Phase 1 sample necklaces. Real inventory replaces these via the
  * e-store plug-in interface; each carries true dimensions so placement
- * and pendant size are to scale. Transparent SVG assets with the
- * definitive worn curve live in assets/necklaces/.
+ * and pendant size are to scale. Transparent PNG assets with the
+ * definitive worn curve live in assets/necklaces/ (see SOURCES.md).
  */
 export const sampleNecklaces: OrnamentAsset[] = [
   {
@@ -33,13 +37,16 @@ export const sampleNecklaces: OrnamentAsset[] = [
       chainThicknessMm: 1.2,
       dropMm: 6,
     },
-    assetUri: 'assets/necklaces/aurelia-pendant.svg',
+    assetUri: 'assets/necklaces/aurelia-pendant.png',
+    imageSource: aureliaPendantPng,
+    imageAspect: 0.828,
+    imageWidthCm: 15,
     style: { metal: '#d4af37', metalDark: '#9a7b24', gem: '#7a1f2b', pendant: 'teardrop' },
   },
   {
-    id: 'sample-solitaire-round',
+    id: 'sample-diamond-leaf',
     category: 'necklace',
-    name: 'Solitaire Round',
+    name: 'Diamond Leaf',
     dimensions: {
       chainLengthCm: 40,
       pendantWidthMm: 10,
@@ -47,13 +54,16 @@ export const sampleNecklaces: OrnamentAsset[] = [
       chainThicknessMm: 1.0,
       dropMm: 3,
     },
-    assetUri: 'assets/necklaces/solitaire-round.svg',
+    assetUri: 'assets/necklaces/diamond-leaf.png',
+    imageSource: diamondLeafPng,
+    imageAspect: 0.503,
+    imageWidthCm: 10,
     style: { metal: '#e8e8ec', metalDark: '#a8a8b3', gem: '#dfe9f5', pendant: 'round' },
   },
   {
-    id: 'sample-temple-beads',
+    id: 'sample-royal-pendant',
     category: 'necklace',
-    name: 'Temple Beads',
+    name: 'Royal Pendant',
     dimensions: {
       chainLengthCm: 55,
       pendantWidthMm: 22,
@@ -61,7 +71,10 @@ export const sampleNecklaces: OrnamentAsset[] = [
       chainThicknessMm: 2.4,
       dropMm: 10,
     },
-    assetUri: 'assets/necklaces/temple-beads.svg',
+    assetUri: 'assets/necklaces/royal-pendant.png',
+    imageSource: royalPendantPng,
+    imageAspect: 0.379,
+    imageWidthCm: 11,
     style: {
       metal: '#c9971c',
       metalDark: '#8a6508',

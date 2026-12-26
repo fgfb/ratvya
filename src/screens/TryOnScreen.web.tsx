@@ -197,6 +197,11 @@ function GuideFrame({ aligned }: { aligned: boolean }) {
         width: '100%',
         height: '100%',
         pointerEvents: 'none',
+        // Guide (face oval + shoulder arc) stays for alignment, then
+        // fades out once perfect so it never cuts across the jewellery.
+        // It fades back in if the customer drifts out of alignment.
+        opacity: aligned ? 0 : 1,
+        transition: 'opacity 0.6s ease',
       },
     },
     h('ellipse', {
@@ -425,7 +430,9 @@ export default function TryOnScreen(props: TryOnModuleProps) {
           display: camera === 'live' ? 'block' : 'none',
         },
       }),
-      camera === 'live' ? h(GuideFrame, { aligned }) : null,
+      camera === 'live'
+        ? h(GuideFrame, { aligned: aligned && tracking !== 'fallback' })
+        : null,
       camera === 'live'
         ? h(NecklaceOverlay, {
             asset,

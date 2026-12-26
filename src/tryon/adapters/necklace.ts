@@ -50,8 +50,11 @@ export const necklaceAdapter: OrnamentAdapter = {
     const neckHalfPx = NECK_HALF_WIDTH_CM * pxPerCm;
     const tilt = Math.atan2(rs.y - ls.y, rs.x - ls.x);
 
-    // Neck base sits a little above the shoulder line.
-    const neckBaseY = neckCentre.y - 1.2 * pxPerCm;
+    // Placement only: the jewellery's size and shape are never changed.
+    // The whole piece is anchored higher, with its top ends tucked at
+    // the sides of the neck, so it sits on the neck/collarbone area
+    // instead of floating lower on the chest.
+    const neckBaseY = neckCentre.y - 4 * pxPerCm;
     const leftNeck = {
       x: neckCentre.x - neckHalfPx,
       y: neckBaseY - Math.sin(tilt) * neckHalfPx,

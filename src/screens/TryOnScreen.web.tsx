@@ -90,6 +90,18 @@ function NecklaceOverlay({
       y: (leftNeck.y + rightNeck.y) / 2 - 6 * placement.pxPerCm,
     };
     const tiltDeg = (placement.rotationRad * 180) / Math.PI;
+    // Centre the pendant, not the image box: a photographed drape is
+    // rarely symmetric (Aurelia's pendant sits at 0.458 of the image
+    // width), so box-centring left the pendant off the neck midpoint
+    // and the chain ends asymmetric (screenshot 2026-12-28).
+    const pendantCentreX = asset.imagePendantCentreX ?? 0.5;
+    const imgX = neckBase.x - imgW * pendantCentreX;
+    // Occlusion only: fade the top of the image so the open chain
+    // ends disappear behind the neck instead of ending in a hard
+    // cut-off at the collar. The top band holds only the two chain
+    // ends (the centre is empty), so the drape and pendant stay
+    // fully visible; size, shape and aspect are untouched.
+    const fadeId = `ratvya-end-fade-${asset.id}`;
     return h(
       'svg',
       {
@@ -103,15 +115,55 @@ function NecklaceOverlay({
           pointerEvents: 'none',
         },
       },
-      h('image', {
-        href: uri,
-        x: neckBase.x - imgW / 2,
-        y: neckBase.y,
-        width: imgW,
-        height: imgH,
-        preserveAspectRatio: 'xMidYMid meet',
-        transform: `rotate(${tiltDeg} ${neckBase.x} ${neckBase.y})`,
-      }),
+      h(
+        'defs',
+        null,
+        h(
+          'linearGradient',
+          {
+            id: `${fadeId}-gradient`,
+            gradientUnits: 'userSpaceOnUse',
+            x1: 0,
+            y1: neckBase.y,
+            x2: 0,
+            y2: neckBase.y + imgH,
+          },
+          h('stop', { offset: 0, stopColor: '#fff', stopOpacity: 0 }),
+          h('stop', { offset: 0.16, stopColor: '#fff', stopOpacity: 1 }),
+          h('stop', { offset: 1, stopColor: '#fff', stopOpacity: 1 }),
+        ),
+        h(
+          'mask',
+          {
+            id: fadeId,
+            maskUnits: 'userSpaceOnUse',
+            x: imgX,
+            y: neckBase.y,
+            width: imgW,
+            height: imgH,
+          },
+          h('rect', {
+            x: imgX,
+            y: neckBase.y,
+            width: imgW,
+            height: imgH,
+            fill: `url(#${fadeId}-gradient)`,
+          }),
+        ),
+      ),
+      h(
+        'g',
+        { transform: `rotate(${tiltDeg} ${neckBase.x} ${neckBase.y})` },
+        h('image', {
+          href: uri,
+          x: imgX,
+          y: neckBase.y,
+          width: imgW,
+          height: imgH,
+          preserveAspectRatio: 'xMidYMid meet',
+          mask: `url(#${fadeId})`,
+        }),
+      ),
     );
   }
 

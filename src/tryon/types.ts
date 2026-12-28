@@ -56,6 +56,12 @@ export interface OrnamentAsset {
   imageAspect?: number;
   /** Real-world width the image spans when worn, in centimetres. */
   imageWidthCm?: number;
+  /**
+   * Pendant centre as a fraction of image width (0..1). A photographed
+   * drape is rarely symmetric, so centring the image box can leave the
+   * pendant off the neck centre; placement centres this point instead.
+   */
+  imagePendantCentreX?: number;
   style: NecklaceStyle;
 }
 

@@ -41,6 +41,7 @@ export const sampleNecklaces: OrnamentAsset[] = [
     imageSource: aureliaPendantPng,
     imageAspect: 1.059,
     imageWidthCm: 17,
+    imagePendantCentreX: 0.458,
     style: { metal: '#d4af37', metalDark: '#9a7b24', gem: '#7a1f2b', pendant: 'teardrop' },
   },
   {
@@ -58,6 +59,7 @@ export const sampleNecklaces: OrnamentAsset[] = [
     imageSource: diamondLeafPng,
     imageAspect: 0.503,
     imageWidthCm: 8,
+    imagePendantCentreX: 0.489,
     style: { metal: '#e8e8ec', metalDark: '#a8a8b3', gem: '#dfe9f5', pendant: 'round' },
   },
   {
@@ -75,6 +77,7 @@ export const sampleNecklaces: OrnamentAsset[] = [
     imageSource: royalPendantPng,
     imageAspect: 0.396,
     imageWidthCm: 8.5,
+    imagePendantCentreX: 0.49,
     style: {
       metal: '#c9971c',
       metalDark: '#8a6508',

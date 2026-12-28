@@ -73,10 +73,12 @@ function NecklaceOverlay({
   if (uri && asset.imageAspect && asset.imageWidthCm) {
     // Placement only: uniform scale, aspect and shape untouched.
     // Width derives from the tracked neck span (leftNeck→rightNeck,
-    // 12 cm in the adapter) scaled by the asset's worn width, so the
-    // image's open top ends sit at the sides of the neck. The top of
-    // the image anchors at the neck base and the front drape rests on
-    // the collarbones/chest, pendant tip landing near pendantCentre.
+    // 12 cm in the adapter) scaled by the asset's worn width. The
+    // image top is anchored 6 cm above the neck base so the open
+    // chain ends tuck up at the sides of the neck (screenshot
+    // 2026-12-28: ends floated on the T-shirt at the collarbones
+    // when anchored at the neck base) and the drape rests on the
+    // chest below.
     const neckSpanPx = Math.hypot(
       rightNeck.x - leftNeck.x,
       rightNeck.y - leftNeck.y,
@@ -85,7 +87,7 @@ function NecklaceOverlay({
     const imgH = imgW / asset.imageAspect;
     const neckBase = {
       x: (leftNeck.x + rightNeck.x) / 2,
-      y: (leftNeck.y + rightNeck.y) / 2,
+      y: (leftNeck.y + rightNeck.y) / 2 - 6 * placement.pxPerCm,
     };
     const tiltDeg = (placement.rotationRad * 180) / Math.PI;
     return h(
